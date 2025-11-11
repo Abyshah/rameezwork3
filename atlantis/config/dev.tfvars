@@ -53,16 +53,16 @@ atlantis_ecs = {
   region                        = "us-east-1"
   image                         = "ghcr.io/runatlantis/atlantis:v0.35.0"
   repo_config_file              = "modules/ecs/server-atlantis.yaml"
-  github_webhook_secret         = "github_webhook_secret"          # name of secret that you pushed to secrets manager           
+  github_webhook_secret         = "github_webhook_secret" # name of secret that you pushed to secrets manager           
 
-    environment_variables = [
+  environment_variables = [
     {
       name  = "ATLANTIS_PORT"
       value = "4141"
     },
     {
       name  = "ATLANTIS_REPO_ALLOWLIST"
-      value = "github.com/<org-name>/*"
+      value = "github.com/Abyshah/*"
     },
     {
       name  = "ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT"
@@ -85,17 +85,17 @@ atlantis_ecs = {
 
 
 github_repositories_webhook = {
-  github_owner               = "" 
-  github_app_key_base64      = "/github/app/key_base64"                   
-  github_app_pem_file        = "/github/app/pem_file" 
-  create                     = false                                     #remains false as we dont need wehbook manually to create
-  repositories               = [""]                                      # repositories to add webhook to
+  github_owner               = "Abyshah"
+  github_app_key_base64      = "/github/app/key_base64"
+  github_app_pem_file        = "/github/app/pem_file"
+  create                     = false               #remains false as we dont need wehbook manually to create
+  repositories               = ["rameezwork3.git"] # repositories to add webhook to
   insecure_ssl               = false
   content_type               = "application/json"
   events                     = ["issue_comment", "pull_request", "pull_request_review", "pull_request_review_comment"]
-  github_app_id              = ""                                        #enter the app_id
-  github_app_installation_id = ""                                        #enter the installation_id
-} 
+  github_app_id              = "2273384"  #enter the app_id
+  github_app_installation_id = "94178323" #enter the installation_id
+}
 
 lb = {
   lb_name            = "atlantis-nlb"
@@ -128,5 +128,5 @@ atlantis_api_gateway = {
   to_port                  = 4141
   protocol                 = "tcp"
   cidr_blocks              = ["0.0.0.0/0"]
-  api_id                   = ""                          #enter the api_id 
+  api_id                   = "pvswiwfvg5" #enter the api_id 
 }
