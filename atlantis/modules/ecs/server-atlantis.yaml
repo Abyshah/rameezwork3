@@ -1,6 +1,5 @@
-
- repos:
-  - id: github.com/RameezAhmedZaka/ECS-Atlantis
+repos:
+  - id: github.com/Abyshah/rameezwork3
     allow_custom_workflows: true
     allowed_overrides:
       - apply_requirements
@@ -8,11 +7,9 @@
       - plan_requirements
       - repo_locks
     apply_requirements: []
-    repo_locking: false  
+    repo_locking: false
     pre_workflow_hooks:
       - run: |
           chmod +x ./repo-config-generator.sh
           ./repo-config-generator.sh
         description: Generating configs
-
-
